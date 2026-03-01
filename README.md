@@ -32,8 +32,19 @@ SUPABASE_SERVICE_ROLE_KEY=your_key
 NODE_ENV=production
 ```
 
-## 🏗️ Technical Stack
-- **Runtime**: Node.js + TypeScript (`ts-node`)
-- **Automation**: Puppeteer Extra (Stealth Plugin)
-- **Database**: Supabase
-- **Validation**: Custom Float/Pricing volatility guardrails
+## 🛠️ Linux/VPS Troubleshooting (Error 127)
+If you see `libnspr4.so` or `libnss3.so` errors on a Linux VPS (like Ubuntu 24.04/Noble), run this official auto-installer:
+
+```bash
+# Recommended: Let Puppeteer install all Linux dependencies automatically
+npx puppeteer browsers install chrome --install-deps
+```
+
+**Manual Alternative (Ubuntu 24.04+):**
+```bash
+sudo apt-get update && sudo apt-get install -y \
+  libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 \
+  libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 \
+  libxdamage1 libxfixes3 libxrandr2 libgbm1 \
+  libasound2t64 libpango-1.0-0 libcairo2
+```
